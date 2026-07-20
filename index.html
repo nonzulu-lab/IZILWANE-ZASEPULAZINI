@@ -1,0 +1,3457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IsiZulu Farm Animal Games</title>
+
+<style>
+:root {
+  --green: #2e7d32;
+  --blue: #1565c0;
+  --purple: #6a1b9a;
+  --orange: #ff9800;
+  --red: #c62828;
+  --light: #f4f7f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#dff4ff, #f4f7f4);
+  color: #222;
+  text-align: center;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 20px 12px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(25px, 5vw, 38px);
+}
+
+header p {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 8px;
+}
+
+.animals {
+  font-size: clamp(25px, 5vw, 45px);
+  letter-spacing: 5px;
+}
+
+.controls {
+  margin-top: 10px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  background: var(--blue);
+  color: white;
+  padding: 11px 15px;
+  margin: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tab {
+  background: var(--purple);
+}
+
+.orange {
+  background: var(--orange);
+}
+
+.red {
+  background: var(--red);
+}
+
+.green {
+  background: var(--green);
+}
+
+#game {
+  background: white;
+  border-radius: 16px;
+  min-height: 470px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
+}
+
+.status {
+  min-height: 28px;
+  font-weight: bold;
+  font-size: 17px;
+  margin: 12px;
+}
+
+.panel {
+  max-width: 800px;
+  margin: auto;
+}
+
+.picture {
+  font-size: 90px;
+  margin: 14px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 10px;
+  max-width: 600px;
+  margin: 16px auto;
+}
+
+.option {
+  min-height: 58px;
+  font-size: 17px;
+}
+
+.score {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 12px;
+}
+
+.card {
+  background: #fff8dc;
+  border: 2px solid #e0c97f;
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 650px;
+  margin: 14px auto;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.word-layout {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 32px);
+  gap: 3px;
+  justify-content: center;
+}
+
+.cell {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #999;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cell.sel {
+  background: #ffe082;
+}
+
+.cell.found {
+  background: #66bb6a;
+  color: white;
+}
+
+.word-list {
+  text-align: left;
+  min-width: 180px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--green);
+}
+
+.memory {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(90px, 1fr));
+  gap: 9px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.mem {
+  height: 90px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+  border: 3px solid var(--blue);
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.mem.open {
+  background: white;
+  color: #222;
+}
+
+.mem.match {
+  background: #c8e6c9;
+  color: #1b5e20;
+  border-color: var(--green);
+}
+
+.hangword {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 18px;
+}
+
+.letterbox {
+  width: 34px;
+  height: 43px;
+  border-bottom: 4px solid #222;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.key {
+  width: 41px;
+  height: 41px;
+  padding: 0;
+}
+
+.input {
+  padding: 12px;
+  border: 2px solid #999;
+  border-radius: 9px;
+  font-size: 18px;
+  text-align: center;
+  text-transform: uppercase;
+  max-width: 90%;
+}
+
+.scramble {
+  font-size: 30px;
+  letter-spacing: 7px;
+  color: var(--purple);
+  font-weight: bold;
+  word-break: break-word;
+}
+
+.wheel {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 9px solid #333;
+  margin: 15px auto;
+  background: conic-gradient(
+    #f44336 0 45deg,
+    #ff9800 45deg 90deg,
+    #ffeb3b 90deg 135deg,
+    #4caf50 135deg 180deg,
+    #03a9f4 180deg 225deg,
+    #3f51b5 225deg 270deg,
+    #9c27b0 270deg 315deg,
+    #795548 315deg
+  );
+  transition: transform 4s ease-out;
+  position: relative;
+}
+
+.wheel::after {
+  content: "SPIN";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: white;
+  border: 4px solid #333;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.pointer {
+  font-size: 32px;
+  margin-bottom: -13px;
+}
+
+.smash {
+  height: 390px;
+  max-width: 720px;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--green);
+  border-radius: 14px;
+  background: linear-gradient(
+    #b3e5fc 0 65%,
+    #81c784 65%
+  );
+}
+
+.smash-item {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: white;
+  border: 2px solid #777;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.chips {
+  min-height: 78px;
+  max-width: 700px;
+  margin: 12px auto;
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.answer {
+  border: 3px dashed var(--purple);
+  background: #f3e5f5;
+}
+
+.bank {
+  border: 3px solid #66bb6a;
+  background: #e8f5e9;
+}
+
+.chip {
+  font-size: 17px;
+}
+
+.flash {
+  max-width: 500px;
+  min-height: 310px;
+  margin: 18px auto;
+  border: 5px solid var(--purple);
+  border-radius: 20px;
+  background: #f3e5f5;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.flash .picture {
+  font-size: 110px;
+}
+
+.odd {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, 1fr));
+  gap: 12px;
+  max-width: 620px;
+  margin: auto;
+}
+
+.odd-card {
+  border: 4px solid var(--blue);
+  border-radius: 14px;
+  background: #e3f2fd;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.odd-card span {
+  display: block;
+  font-size: 62px;
+}
+
+.letters {
+  min-width: 46px;
+  height: 46px;
+  padding: 0 12px;
+  font-size: 20px;
+}
+
+.speed-info {
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.correct {
+  background: var(--green) !important;
+}
+
+.wrong {
+  background: var(--red) !important;
+}
+
+@media (max-width: 700px) {
+  #game {
+    padding: 12px 6px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .word-grid {
+    grid-template-columns: repeat(15, 22px);
+    gap: 2px;
+  }
+
+  .cell {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
+  .memory {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+  }
+
+  .odd {
+    grid-template-columns: 1fr;
+  }
+
+  .smash {
+    height: 340px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>IsiZulu Farm Animal Games</h1>
+  <p>Izilwane zasepulazini</p>
+
+  <div class="animals">
+    🐄 🐔 🐕 🐈 🐇 🐎 🐖 🐐 🐑 🫏
+  </div>
+
+  <div class="controls">
+    <button class="orange" onclick="toggleMusic()">
+      🎵 Music On / Off
+    </button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="tabs" class="tabs"></div>
+  <main id="game"></main>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+<audio id="click" src="click.mp3"></audio>
+<audio id="correct" src="correct.mp3"></audio>
+<audio id="wrong" src="wrong.mp3"></audio>
+
+<script>
+const V = [
+  { z: "INKOMO", e: "cow", p: "🐄" },
+  { z: "INKUKHU", e: "chicken", p: "🐔" },
+  { z: "INJA", e: "dog", p: "🐕" },
+  { z: "IKATI", e: "cat", p: "🐈" },
+  { z: "UNOGWAJA", e: "rabbit", p: "🐇" },
+  { z: "IHHASHI", e: "horse", p: "🐎" },
+  { z: "INGULUBE", e: "pig", p: "🐖" },
+  { z: "IMBUZI", e: "goat", p: "🐐" },
+  { z: "IMVU", e: "sheep", p: "🐑" },
+  { z: "IMBONGOLO", e: "donkey", p: "🫏" }
+];
+
+const $ = id => document.getElementById(id);
+const G = $("game");
+
+function shuffle(array) {
+  const newArray = [...array];
+
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const randomIndex =
+      Math.floor(Math.random() * (i + 1));
+
+    [
+      newArray[i],
+      newArray[randomIndex]
+    ] = [
+      newArray[randomIndex],
+      newArray[i]
+    ];
+  }
+
+  return newArray;
+}
+
+function pick(array) {
+  return array[
+    Math.floor(Math.random() * array.length)
+  ];
+}
+
+function playSound(id) {
+  const audio = $(id);
+
+  if (!audio) {
+    return;
+  }
+
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
+}
+
+function speak(word) {
+  if (!word) {
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const voice =
+    new SpeechSynthesisUtterance(
+      word.toLowerCase()
+    );
+
+  voice.lang = "zu-ZA";
+  voice.rate = 0.75;
+
+  window.speechSynthesis.speak(voice);
+}
+
+function toggleMusic() {
+  playSound("click");
+
+  const music = $("music");
+
+  if (music.paused) {
+    music.play().catch(() => {});
+  } else {
+    music.pause();
+  }
+}
+
+let smashTimer;
+let smashSpawn;
+let speedTimer;
+
+function stopTimers() {
+  clearInterval(smashTimer);
+  clearInterval(smashSpawn);
+  clearInterval(speedTimer);
+}
+
+const games = [
+  ["word", "Word Search", startWordSearch],
+  ["memory", "Memory Game", startMemory],
+  ["hang", "Hangman", startHangman],
+  ["quiz", "Picture Quiz", startQuiz],
+  ["anagram", "Anagram", startAnagram],
+  ["wheel", "Spin Wheel", startWheel],
+  ["smash", "Smash Game", startSmashScreen],
+  ["tf", "True or False", startTF],
+  ["listen", "Listening Quiz", startListening],
+  ["missing", "Missing Letter", startMissing],
+  ["english", "English Match", startEnglish],
+  ["sentence", "Sentence Builder", startSentence],
+  ["flash", "Flashcards", startFlash],
+  ["odd", "Odd One Out", startOdd],
+  ["builder", "Word Builder", startBuilder],
+  ["who", "Who Am I?", startWho],
+  ["speed", "Speed Challenge", startSpeedScreen]
+];
+
+function openGame(id) {
+  stopTimers();
+
+  document
+    .querySelectorAll(".tab")
+    .forEach(button => {
+      button.classList.toggle(
+        "green",
+        button.dataset.id === id
+      );
+    });
+
+  const selectedGame =
+    games.find(game => game[0] === id);
+
+  selectedGame[2]();
+
+  playSound("click");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+$("tabs").innerHTML =
+  games.map(game => `
+    <button
+      class="tab"
+      data-id="${game[0]}"
+      onclick="openGame('${game[0]}')"
+    >
+      ${game[1]}
+    </button>
+  `).join("");
+
+function makeButtons(
+  items,
+  boxId,
+  answerFunction,
+  labelFunction = item => item
+) {
+  const box = $(boxId);
+
+  box.innerHTML = "";
+
+  items.forEach(item => {
+    const button =
+      document.createElement("button");
+
+    button.className = "option";
+    button.innerHTML = labelFunction(item);
+
+    button.onclick = () => {
+      answerFunction(item, button);
+    };
+
+    box.appendChild(button);
+  });
+}
+
+function disableButtons(boxId) {
+  document
+    .querySelectorAll(`#${boxId} button`)
+    .forEach(button => {
+      button.disabled = true;
+    });
+}
+
+function feedback(id, text, correct) {
+  const element = $(id);
+
+  element.textContent = text;
+  element.style.color =
+    correct ? "#2e7d32" : "#c62828";
+}
+
+/* GAME 1: WORD SEARCH */
+
+let wordSearch = {};
+
+function startWordSearch() {
+  G.innerHTML = `
+    <h2>1. Word Search</h2>
+
+    <p>
+      Click every letter of one hidden word,
+      then check it.
+    </p>
+
+    <div class="word-layout">
+      <div>
+        <div id="wordGrid" class="word-grid"></div>
+
+        <button onclick="checkWordSearch()">
+          Check Word
+        </button>
+
+        <button onclick="clearWordSearch()">
+          Clear
+        </button>
+
+        <button onclick="startWordSearch()">
+          New Puzzle
+        </button>
+
+        <div id="wordStatus" class="status"></div>
+      </div>
+
+      <div>
+        <h3>Animals to Find</h3>
+        <ul id="wordList" class="word-list"></ul>
+      </div>
+    </div>
+  `;
+
+  buildWordSearch();
+}
+
+function buildWordSearch() {
+  const size = 15;
+
+  const grid =
+    Array.from(
+      { length: size },
+      () => Array(size).fill("")
+    );
+
+  const placements = [];
+
+  const directions = [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [-1, 1]
+  ];
+
+  for (
+    const animal of [...V].sort(
+      (first, second) =>
+        second.z.length - first.z.length
+    )
+  ) {
+    let placed = false;
+
+    for (
+      let attempt = 0;
+      attempt < 600 && !placed;
+      attempt++
+    ) {
+      const [rowDirection, columnDirection] =
+        pick(directions);
+
+      const startRow =
+        Math.floor(Math.random() * size);
+
+      const startColumn =
+        Math.floor(Math.random() * size);
+
+      const coordinates = [];
+
+      placed = true;
+
+      for (
+        let index = 0;
+        index < animal.z.length;
+        index++
+      ) {
+        const row =
+          startRow + index * rowDirection;
+
+        const column =
+          startColumn +
+          index * columnDirection;
+
+        if (
+          row < 0 ||
+          row >= size ||
+          column < 0 ||
+          column >= size ||
+          (
+            grid[row][column] &&
+            grid[row][column] !==
+              animal.z[index]
+          )
+        ) {
+          placed = false;
+          break;
+        }
+
+        coordinates.push(
+          `${row}-${column}`
+        );
+      }
+
+      if (placed) {
+        coordinates.forEach(
+          (coordinate, index) => {
+            const [row, column] =
+              coordinate.split("-");
+
+            grid[row][column] =
+              animal.z[index];
+          }
+        );
+
+        placements.push({
+          word: animal.z,
+          coordinates
+        });
+      }
+    }
+
+    if (!placed) {
+      buildWordSearch();
+      return;
+    }
+  }
+
+  const letters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  grid.forEach(row => {
+    row.forEach((letter, index) => {
+      if (!letter) {
+        row[index] = pick(letters);
+      }
+    });
+  });
+
+  wordSearch = {
+    grid,
+    placements,
+    selected: [],
+    found: new Set()
+  };
+
+  renderWordSearch();
+}
+
+function renderWordSearch() {
+  $("wordGrid").innerHTML =
+    wordSearch.grid.flatMap(
+      (row, rowNumber) =>
+        row.map(
+          (letter, columnNumber) => `
+            <div
+              class="cell"
+              data-key="${rowNumber}-${columnNumber}"
+              onclick="selectWordCell(this)"
+            >
+              ${letter}
+            </div>
+          `
+        )
+    ).join("");
+
+  renderWordList();
+
+  $("wordStatus").textContent =
+    "Find all 10 animal words.";
+}
+
+function renderWordList() {
+  $("wordList").innerHTML =
+    V.map(animal => `
+      <li class="${
+        wordSearch.found.has(animal.z)
+          ? "done"
+          : ""
+      }">
+        ${animal.p} ${animal.z}
+      </li>
+    `).join("");
+}
+
+function selectWordCell(element) {
+  if (element.classList.contains("found")) {
+    return;
+  }
+
+  element.classList.toggle("sel");
+
+  const key = element.dataset.key;
+
+  if (element.classList.contains("sel")) {
+    wordSearch.selected.push(key);
+  } else {
+    wordSearch.selected =
+      wordSearch.selected.filter(
+        selectedKey => selectedKey !== key
+      );
+  }
+
+  playSound("click");
+}
+
+function clearWordSearch() {
+  document
+    .querySelectorAll(".cell.sel")
+    .forEach(cell => {
+      cell.classList.remove("sel");
+    });
+
+  wordSearch.selected = [];
+
+  $("wordStatus").textContent =
+    "Selection cleared.";
+}
+
+function checkWordSearch() {
+  const sortCoordinates =
+    coordinates =>
+      [...coordinates].sort().join("|");
+
+  const matchingWord =
+    wordSearch.placements.find(
+      placement =>
+        !wordSearch.found.has(
+          placement.word
+        ) &&
+        sortCoordinates(
+          placement.coordinates
+        ) ===
+        sortCoordinates(
+          wordSearch.selected
+        )
+    );
+
+  if (!matchingWord) {
+    playSound("wrong");
+
+    feedback(
+      "wordStatus",
+      "That is not a hidden word. Try again.",
+      false
+    );
+
+    return;
+  }
+
+  wordSearch.found.add(
+    matchingWord.word
+  );
+
+  matchingWord.coordinates.forEach(
+    coordinate => {
+      const cell =
+        document.querySelector(
+          `[data-key="${coordinate}"]`
+        );
+
+      cell.classList.remove("sel");
+      cell.classList.add("found");
+    }
+  );
+
+  wordSearch.selected = [];
+
+  playSound("correct");
+  speak(matchingWord.word);
+
+  renderWordList();
+
+  feedback(
+    "wordStatus",
+    wordSearch.found.size === 10
+      ? "Excellent! You found all the animals!"
+      : `Correct! You found ${matchingWord.word}.`,
+    true
+  );
+}
+
+/* GAME 2: MEMORY */
+
+let memoryGame = {};
+
+function startMemory() {
+  G.innerHTML = `
+    <h2>2. Memory Game</h2>
+
+    <p>
+      Match each picture with its isiZulu word.
+    </p>
+
+    <button onclick="startMemory()">
+      New Game
+    </button>
+
+    <div id="memoryStatus" class="status"></div>
+
+    <div id="memoryGrid" class="memory"></div>
+  `;
+
+  const cards = [];
+
+  V.forEach((animal, index) => {
+    cards.push({
+      pair: index,
+      text: animal.z,
+      word: animal.z,
+      type: "word"
+    });
+
+    cards.push({
+      pair: index,
+      text: animal.p,
+      word: animal.z,
+      type: "picture"
+    });
+  });
+
+  memoryGame = {
+    cards: shuffle(cards),
+    openCards: [],
+    locked: false,
+    matches: 0
+  };
+
+  $("memoryGrid").innerHTML =
+    memoryGame.cards.map(
+      (card, index) => `
+        <div
+          class="mem"
+          onclick="flipMemoryCard(this, ${index})"
+        >
+          ?
+        </div>
+      `
+    ).join("");
+
+  $("memoryStatus").textContent =
+    "Find all 10 pairs.";
+}
+
+function flipMemoryCard(element, index) {
+  if (
+    memoryGame.locked ||
+    element.classList.contains("open") ||
+    element.classList.contains("match")
+  ) {
+    return;
+  }
+
+  playSound("click");
+
+  const card =
+    memoryGame.cards[index];
+
+  element.classList.add("open");
+  element.textContent = card.text;
+
+  element.style.fontSize =
+    card.type === "picture"
+      ? "40px"
+      : "14px";
+
+  memoryGame.openCards.push({
+    element,
+    index
+  });
+
+  if (memoryGame.openCards.length < 2) {
+    return;
+  }
+
+  const [first, second] =
+    memoryGame.openCards;
+
+  const firstCard =
+    memoryGame.cards[first.index];
+
+  const secondCard =
+    memoryGame.cards[second.index];
+
+  const match =
+    firstCard.pair === secondCard.pair &&
+    firstCard.type !== secondCard.type;
+
+  if (match) {
+    first.element.classList.add("match");
+    second.element.classList.add("match");
+
+    memoryGame.openCards = [];
+    memoryGame.matches++;
+
+    playSound("correct");
+    speak(firstCard.word);
+
+    feedback(
+      "memoryStatus",
+      memoryGame.matches === 10
+        ? "Excellent! All pairs matched!"
+        : `Correct: ${firstCard.word}`,
+      true
+    );
+  } else {
+    memoryGame.locked = true;
+
+    playSound("wrong");
+
+    setTimeout(() => {
+      [first, second].forEach(cardItem => {
+        cardItem.element.classList.remove(
+          "open"
+        );
+
+        cardItem.element.textContent = "?";
+        cardItem.element.style.fontSize =
+          "14px";
+      });
+
+      memoryGame.openCards = [];
+      memoryGame.locked = false;
+    }, 800);
+  }
+}
+
+/* GAME 3: HANGMAN */
+
+let hangman = {};
+
+function startHangman() {
+  const animal = pick(V);
+
+  hangman = {
+    animal,
+    guessed: new Set(),
+    wrong: 0
+  };
+
+  G.innerHTML = `
+    <h2>3. Hangman</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <div class="card">
+      Clue: this animal is a ${animal.e}.
+    </div>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Word
+    </button>
+
+    <div id="hangmanWord" class="hangword"></div>
+
+    <div id="hangmanStatus" class="status"></div>
+
+    <div id="keyboard" class="keyboard"></div>
+
+    <button onclick="startHangman()">
+      New Word
+    </button>
+  `;
+
+  renderHangman();
+}
+
+function renderHangman() {
+  $("hangmanWord").innerHTML =
+    hangman.animal.z.split("").map(
+      letter => `
+        <div class="letterbox">
+          ${
+            hangman.guessed.has(letter)
+              ? letter
+              : ""
+          }
+        </div>
+      `
+    ).join("");
+
+  $("hangmanStatus").textContent =
+    `Wrong guesses left: ${
+      6 - hangman.wrong
+    }`;
+
+  $("keyboard").innerHTML =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      .split("")
+      .map(letter => `
+        <button
+          class="key"
+          ${
+            hangman.guessed.has(letter)
+              ? "disabled"
+              : ""
+          }
+          onclick="guessHangman('${letter}')"
+        >
+          ${letter}
+        </button>
+      `).join("");
+}
+
+function guessHangman(letter) {
+  hangman.guessed.add(letter);
+
+  if (!hangman.animal.z.includes(letter)) {
+    hangman.wrong++;
+    playSound("wrong");
+  }
+
+  const won =
+    [...hangman.animal.z].every(
+      animalLetter =>
+        hangman.guessed.has(animalLetter)
+    );
+
+  if (won) {
+    renderHangman();
+
+    $("keyboard").innerHTML = "";
+
+    playSound("correct");
+    speak(hangman.animal.z);
+
+    feedback(
+      "hangmanStatus",
+      `Excellent! The word is ${hangman.animal.z}.`,
+      true
+    );
+
+    return;
+  }
+
+  if (hangman.wrong >= 6) {
+    hangman.animal.z
+      .split("")
+      .forEach(animalLetter => {
+        hangman.guessed.add(animalLetter);
+      });
+
+    renderHangman();
+
+    $("keyboard").innerHTML = "";
+
+    feedback(
+      "hangmanStatus",
+      `Game over. The word was ${hangman.animal.z}.`,
+      false
+    );
+
+    return;
+  }
+
+  renderHangman();
+}
+
+/* GAME 4: PICTURE QUIZ */
+
+let pictureQuiz = {};
+
+function startQuiz() {
+  pictureQuiz = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0,
+    answered: false
+  };
+
+  showQuizQuestion();
+}
+
+function showQuizQuestion() {
+  const animal =
+    pictureQuiz.deck[pictureQuiz.index];
+
+  pictureQuiz.answered = false;
+
+  G.innerHTML = `
+    <h2>4. Picture Quiz</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <div class="card">
+      What animal is this in isiZulu?
+    </div>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Word
+    </button>
+
+    <div id="quizOptions" class="options"></div>
+
+    <div id="quizStatus" class="status"></div>
+
+    <div class="score">
+      Question ${pictureQuiz.index + 1}/10 |
+      Score: ${pictureQuiz.score}
+    </div>
+
+    <button
+      id="quizNext"
+      disabled
+      onclick="nextQuizQuestion()"
+    >
+      Next
+    </button>
+  `;
+
+  const incorrect =
+    shuffle(
+      V.filter(item => item !== animal)
+    ).slice(0, 3);
+
+  makeButtons(
+    shuffle([animal, ...incorrect]),
+    "quizOptions",
+    answerQuizQuestion,
+    item => item.z
+  );
+}
+
+function answerQuizQuestion(
+  selectedAnimal,
+  selectedButton
+) {
+  if (pictureQuiz.answered) {
+    return;
+  }
+
+  pictureQuiz.answered = true;
+
+  const correctAnimal =
+    pictureQuiz.deck[pictureQuiz.index];
+
+  disableButtons("quizOptions");
+
+  document
+    .querySelectorAll(
+      "#quizOptions button"
+    )
+    .forEach(button => {
+      if (
+        button.textContent ===
+        correctAnimal.z
+      ) {
+        button.classList.add("correct");
+      }
+    });
+
+  if (selectedAnimal === correctAnimal) {
+    pictureQuiz.score++;
+
+    playSound("correct");
+    speak(correctAnimal.z);
+
+    feedback(
+      "quizStatus",
+      "Correct!",
+      true
+    );
+  } else {
+    selectedButton.classList.add("wrong");
+
+    playSound("wrong");
+
+    feedback(
+      "quizStatus",
+      `Correct answer: ${correctAnimal.z}`,
+      false
+    );
+  }
+
+  $("quizNext").disabled = false;
+}
+
+function nextQuizQuestion() {
+  pictureQuiz.index++;
+
+  if (pictureQuiz.index < 10) {
+    showQuizQuestion();
+  } else {
+    G.innerHTML = `
+      <h2>Picture Quiz Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${pictureQuiz.score}/10
+      </div>
+      <button onclick="startQuiz()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 5: ANAGRAM */
+
+let anagram = {};
+
+function startAnagram() {
+  anagram = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0
+  };
+
+  showAnagram();
+}
+
+function showAnagram() {
+  const animal =
+    anagram.deck[anagram.index];
+
+  let scrambled;
+
+  do {
+    scrambled =
+      shuffle(
+        animal.z.split("")
+      ).join(" ");
+  } while (
+    scrambled.replaceAll(" ", "") ===
+    animal.z
+  );
+
+  G.innerHTML = `
+    <h2>5. Anagram</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Word
+    </button>
+
+    <div class="scramble">
+      ${scrambled}
+    </div>
+
+    <input
+      id="anagramInput"
+      class="input"
+      placeholder="Type the word"
+    >
+
+    <div>
+      <button onclick="checkAnagram()">
+        Check
+      </button>
+
+      <button onclick="nextAnagram()">
+        Next Word
+      </button>
+    </div>
+
+    <div id="anagramStatus" class="status"></div>
+
+    <div class="score">
+      Word ${anagram.index + 1}/10 |
+      Score: ${anagram.score}
+    </div>
+  `;
+
+  $("anagramInput").onkeydown = event => {
+    if (event.key === "Enter") {
+      checkAnagram();
+    }
+  };
+}
+
+function checkAnagram() {
+  const animal =
+    anagram.deck[anagram.index];
+
+  const answer =
+    $("anagramInput")
+      .value
+      .trim()
+      .toUpperCase();
+
+  if (answer === animal.z) {
+    anagram.score++;
+
+    playSound("correct");
+    speak(animal.z);
+
+    feedback(
+      "anagramStatus",
+      `Correct! ${animal.z}`,
+      true
+    );
+  } else {
+    playSound("wrong");
+
+    feedback(
+      "anagramStatus",
+      "Try again.",
+      false
+    );
+  }
+}
+
+function nextAnagram() {
+  anagram.index++;
+
+  if (anagram.index < 10) {
+    showAnagram();
+  } else {
+    G.innerHTML = `
+      <h2>Anagram Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${anagram.score}/10
+      </div>
+      <button onclick="startAnagram()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 6: SPIN WHEEL */
+
+let wheelRotation = 0;
+
+const wheelTasks = [
+  "Say the isiZulu word for cow.",
+  "Spell INKUKHU.",
+  "Make a sentence using INJA.",
+  "Say the English meaning of UNOGWAJA.",
+  "Clap and spell IHHASHI.",
+  "Name this animal: 🐖",
+  "Say IMBUZI three times.",
+  "Which animal is IMBONGOLO?"
+];
+
+function startWheel() {
+  G.innerHTML = `
+    <h2>6. Spin Wheel</h2>
+
+    <p>
+      Spin and complete the task.
+    </p>
+
+    <div class="pointer">▼</div>
+
+    <div id="wheel" class="wheel"></div>
+
+    <button id="spinButton" onclick="spinWheel()">
+      Spin Wheel
+    </button>
+
+    <div id="wheelTask" class="card">
+      Press spin to get a task.
+    </div>
+  `;
+}
+
+function spinWheel() {
+  const button = $("spinButton");
+
+  button.disabled = true;
+
+  wheelRotation +=
+    1440 +
+    Math.floor(Math.random() * 360);
+
+  $("wheel").style.transform =
+    `rotate(${wheelRotation}deg)`;
+
+  $("wheelTask").textContent =
+    "Spinning...";
+
+  setTimeout(() => {
+    $("wheelTask").textContent =
+      pick(wheelTasks);
+
+    button.disabled = false;
+
+    playSound("correct");
+  }, 4000);
+}
+
+/* GAME 7: SMASH */
+
+let smashGame = {};
+
+function startSmashScreen() {
+  G.innerHTML = `
+    <h2>7. Smash Game</h2>
+
+    <p>
+      Smash the correct picture before
+      time runs out.
+    </p>
+
+    <div id="smashTarget" class="card">
+      Press Start.
+    </div>
+
+    <div id="smashInfo" class="score">
+      Score: 0 | Time: 20
+    </div>
+
+    <div id="smashArea" class="smash"></div>
+
+    <button onclick="runSmash()">
+      Start New Game
+    </button>
+  `;
+}
+
+function runSmash() {
+  clearInterval(smashTimer);
+  clearInterval(smashSpawn);
+
+  smashGame = {
+    target: pick(V),
+    score: 0,
+    time: 20
+  };
+
+  $("smashTarget").textContent =
+    `Smash: ${smashGame.target.z}`;
+
+  speak(smashGame.target.z);
+
+  $("smashArea").innerHTML = "";
+
+  updateSmash();
+
+  spawnSmashAnimal();
+
+  smashSpawn =
+    setInterval(
+      spawnSmashAnimal,
+      800
+    );
+
+  smashTimer =
+    setInterval(() => {
+      smashGame.time--;
+
+      updateSmash();
+
+      if (smashGame.time <= 0) {
+        clearInterval(smashTimer);
+        clearInterval(smashSpawn);
+
+        $("smashArea").innerHTML = "";
+
+        $("smashInfo").textContent =
+          `Game over! Final score: ${
+            smashGame.score
+          }`;
+      }
+    }, 1000);
+}
+
+function updateSmash() {
+  $("smashInfo").textContent =
+    `Score: ${smashGame.score} | ` +
+    `Time: ${smashGame.time}`;
+}
+
+function spawnSmashAnimal() {
+  if (smashGame.time <= 0) {
+    return;
+  }
+
+  const animal =
+    Math.random() < 0.4
+      ? smashGame.target
+      : pick(
+          V.filter(
+            item =>
+              item !== smashGame.target
+          )
+        );
+
+  const animalElement =
+    document.createElement("div");
+
+  const area = $("smashArea");
+
+  animalElement.className =
+    "smash-item";
+
+  animalElement.textContent =
+    animal.p;
+
+  animalElement.style.left =
+    Math.random() *
+      Math.max(
+        1,
+        area.clientWidth - 72
+      ) +
+    "px";
+
+  animalElement.style.top =
+    Math.random() *
+      Math.max(
+        1,
+        area.clientHeight - 72
+      ) +
+    "px";
+
+  animalElement.onclick = () => {
+    if (animal === smashGame.target) {
+      smashGame.score++;
+
+      playSound("correct");
+      speak(animal.z);
+
+      animalElement.style.background =
+        "#66bb6a";
+    } else {
+      smashGame.score =
+        Math.max(
+          0,
+          smashGame.score - 1
+        );
+
+      playSound("wrong");
+
+      animalElement.style.background =
+        "#ef5350";
+    }
+
+    updateSmash();
+
+    setTimeout(
+      () => animalElement.remove(),
+      120
+    );
+  };
+
+  area.appendChild(animalElement);
+
+  setTimeout(
+    () => animalElement.remove(),
+    1500
+  );
+}
+
+/* GAME 8: TRUE OR FALSE */
+
+let trueFalse = {};
+
+function startTF() {
+  trueFalse = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0,
+    answered: false
+  };
+
+  showTF();
+}
+
+function showTF() {
+  const animal =
+    trueFalse.deck[trueFalse.index];
+
+  const truth =
+    Math.random() < 0.5;
+
+  const meaning =
+    truth
+      ? animal
+      : pick(
+          V.filter(item => item !== animal)
+        );
+
+  trueFalse.truth = truth;
+  trueFalse.animal = animal;
+  trueFalse.answered = false;
+
+  G.innerHTML = `
+    <h2>8. True or False</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <div class="card">
+      ${animal.z} means ${meaning.e}.
+    </div>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Word
+    </button>
+
+    <div class="options">
+      <button
+        class="option green"
+        onclick="answerTF(true)"
+      >
+        ✅ True
+      </button>
+
+      <button
+        class="option red"
+        onclick="answerTF(false)"
+      >
+        ❌ False
+      </button>
+    </div>
+
+    <div id="tfStatus" class="status"></div>
+
+    <div class="score">
+      Question ${trueFalse.index + 1}/10 |
+      Score: ${trueFalse.score}
+    </div>
+
+    <button
+      id="tfNext"
+      disabled
+      onclick="nextTF()"
+    >
+      Next
+    </button>
+  `;
+}
+
+function answerTF(answer) {
+  if (trueFalse.answered) {
+    return;
+  }
+
+  trueFalse.answered = true;
+
+  if (answer === trueFalse.truth) {
+    trueFalse.score++;
+
+    playSound("correct");
+
+    feedback(
+      "tfStatus",
+      "Correct!",
+      true
+    );
+  } else {
+    playSound("wrong");
+
+    feedback(
+      "tfStatus",
+      `The statement is ${
+        trueFalse.truth
+          ? "true"
+          : "false"
+      }.`,
+      false
+    );
+  }
+
+  $("tfNext").disabled = false;
+}
+
+function nextTF() {
+  trueFalse.index++;
+
+  if (trueFalse.index < 10) {
+    showTF();
+  } else {
+    G.innerHTML = `
+      <h2>True or False Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${trueFalse.score}/10
+      </div>
+      <button onclick="startTF()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 9: LISTENING QUIZ */
+
+let listening = {};
+
+function startListening() {
+  listening = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0,
+    answered: false
+  };
+
+  showListening();
+}
+
+function showListening() {
+  const animal =
+    listening.deck[listening.index];
+
+  listening.animal = animal;
+  listening.answered = false;
+
+  G.innerHTML = `
+    <h2>9. Listening Quiz</h2>
+
+    <div class="card">
+      Listen to the word and choose
+      the correct picture.
+    </div>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Animal Word
+    </button>
+
+    <div
+      id="listeningOptions"
+      class="options"
+    ></div>
+
+    <div
+      id="listeningStatus"
+      class="status"
+    ></div>
+
+    <div class="score">
+      Question ${listening.index + 1}/10 |
+      Score: ${listening.score}
+    </div>
+
+    <button
+      id="listeningNext"
+      disabled
+      onclick="nextListening()"
+    >
+      Next
+    </button>
+  `;
+
+  const incorrect =
+    shuffle(
+      V.filter(item => item !== animal)
+    ).slice(0, 3);
+
+  makeButtons(
+    shuffle([animal, ...incorrect]),
+    "listeningOptions",
+    answerListening,
+    item =>
+      `<span style="font-size:55px">
+        ${item.p}
+      </span>`
+  );
+}
+
+function answerListening(
+  selectedAnimal,
+  selectedButton
+) {
+  if (listening.answered) {
+    return;
+  }
+
+  listening.answered = true;
+
+  disableButtons("listeningOptions");
+
+  if (
+    selectedAnimal === listening.animal
+  ) {
+    listening.score++;
+
+    selectedButton.classList.add(
+      "correct"
+    );
+
+    playSound("correct");
+
+    feedback(
+      "listeningStatus",
+      `Correct! ${listening.animal.z}`,
+      true
+    );
+  } else {
+    selectedButton.classList.add(
+      "wrong"
+    );
+
+    playSound("wrong");
+
+    feedback(
+      "listeningStatus",
+      `Correct picture: ${
+        listening.animal.p
+      }`,
+      false
+    );
+  }
+
+  $("listeningNext").disabled = false;
+}
+
+function nextListening() {
+  listening.index++;
+
+  if (listening.index < 10) {
+    showListening();
+  } else {
+    G.innerHTML = `
+      <h2>Listening Quiz Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${listening.score}/10
+      </div>
+      <button onclick="startListening()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 10: MISSING LETTER */
+
+let missingLetter = {};
+
+function startMissing() {
+  missingLetter = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0,
+    answered: false
+  };
+
+  showMissing();
+}
+
+function showMissing() {
+  const animal =
+    missingLetter.deck[
+      missingLetter.index
+    ];
+
+  const position =
+    Math.floor(
+      Math.random() *
+      animal.z.length
+    );
+
+  const letter =
+    animal.z[position];
+
+  const displayedWord =
+    animal.z
+      .split("")
+      .map(
+        (character, index) =>
+          index === position
+            ? "_"
+            : character
+      )
+      .join(" ");
+
+  const incorrectLetters =
+    shuffle(
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        .split("")
+        .filter(
+          character =>
+            character !== letter
+        )
+    ).slice(0, 3);
+
+  missingLetter.animal = animal;
+  missingLetter.letter = letter;
+  missingLetter.answered = false;
+
+  G.innerHTML = `
+    <h2>10. Missing Letter</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <div class="scramble">
+      ${displayedWord}
+    </div>
+
+    <div
+      id="missingOptions"
+      class="options"
+    ></div>
+
+    <div
+      id="missingStatus"
+      class="status"
+    ></div>
+
+    <div class="score">
+      Question ${
+        missingLetter.index + 1
+      }/10 |
+      Score: ${missingLetter.score}
+    </div>
+
+    <button
+      id="missingNext"
+      disabled
+      onclick="nextMissing()"
+    >
+      Next
+    </button>
+  `;
+
+  makeButtons(
+    shuffle([
+      letter,
+      ...incorrectLetters
+    ]),
+    "missingOptions",
+    answerMissing,
+    character => character
+  );
+}
+
+function answerMissing(
+  selectedLetter,
+  selectedButton
+) {
+  if (missingLetter.answered) {
+    return;
+  }
+
+  missingLetter.answered = true;
+
+  disableButtons("missingOptions");
+
+  if (
+    selectedLetter ===
+    missingLetter.letter
+  ) {
+    missingLetter.score++;
+
+    selectedButton.classList.add(
+      "correct"
+    );
+
+    playSound("correct");
+    speak(missingLetter.animal.z);
+
+    feedback(
+      "missingStatus",
+      `Correct! ${
+        missingLetter.animal.z
+      }`,
+      true
+    );
+  } else {
+    selectedButton.classList.add(
+      "wrong"
+    );
+
+    playSound("wrong");
+
+    feedback(
+      "missingStatus",
+      `Missing letter: ${
+        missingLetter.letter
+      }`,
+      false
+    );
+  }
+
+  $("missingNext").disabled = false;
+}
+
+function nextMissing() {
+  missingLetter.index++;
+
+  if (missingLetter.index < 10) {
+    showMissing();
+  } else {
+    G.innerHTML = `
+      <h2>Missing Letter Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${missingLetter.score}/10
+      </div>
+      <button onclick="startMissing()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 11: ENGLISH MATCH */
+
+let englishMatch = {};
+
+function startEnglish() {
+  englishMatch = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0,
+    answered: false
+  };
+
+  showEnglish();
+}
+
+function showEnglish() {
+  const animal =
+    englishMatch.deck[
+      englishMatch.index
+    ];
+
+  englishMatch.animal = animal;
+  englishMatch.answered = false;
+
+  G.innerHTML = `
+    <h2>11. English Match</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <div class="card">
+      What is “${animal.e}” in isiZulu?
+    </div>
+
+    <div
+      id="englishOptions"
+      class="options"
+    ></div>
+
+    <div
+      id="englishStatus"
+      class="status"
+    ></div>
+
+    <div class="score">
+      Question ${
+        englishMatch.index + 1
+      }/10 |
+      Score: ${englishMatch.score}
+    </div>
+
+    <button
+      id="englishNext"
+      disabled
+      onclick="nextEnglish()"
+    >
+      Next
+    </button>
+  `;
+
+  const incorrect =
+    shuffle(
+      V.filter(item => item !== animal)
+    ).slice(0, 3);
+
+  makeButtons(
+    shuffle([animal, ...incorrect]),
+    "englishOptions",
+    answerEnglish,
+    item => item.z
+  );
+}
+
+function answerEnglish(
+  selectedAnimal,
+  selectedButton
+) {
+  if (englishMatch.answered) {
+    return;
+  }
+
+  englishMatch.answered = true;
+
+  disableButtons("englishOptions");
+
+  document
+    .querySelectorAll(
+      "#englishOptions button"
+    )
+    .forEach(button => {
+      if (
+        button.textContent ===
+        englishMatch.animal.z
+      ) {
+        button.classList.add(
+          "correct"
+        );
+      }
+    });
+
+  if (
+    selectedAnimal ===
+    englishMatch.animal
+  ) {
+    englishMatch.score++;
+
+    playSound("correct");
+    speak(selectedAnimal.z);
+
+    feedback(
+      "englishStatus",
+      "Correct!",
+      true
+    );
+  } else {
+    selectedButton.classList.add(
+      "wrong"
+    );
+
+    playSound("wrong");
+
+    feedback(
+      "englishStatus",
+      `Correct answer: ${
+        englishMatch.animal.z
+      }`,
+      false
+    );
+  }
+
+  $("englishNext").disabled = false;
+}
+
+function nextEnglish() {
+  englishMatch.index++;
+
+  if (englishMatch.index < 10) {
+    showEnglish();
+  } else {
+    G.innerHTML = `
+      <h2>English Match Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${englishMatch.score}/10
+      </div>
+      <button onclick="startEnglish()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 12: SENTENCE BUILDER */
+
+let sentenceBuilder = {};
+
+function startSentence() {
+  sentenceBuilder = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0
+  };
+
+  showSentence();
+}
+
+function showSentence() {
+  const animal =
+    sentenceBuilder.deck[
+      sentenceBuilder.index
+    ];
+
+  const correctWords = [
+    "Ngibona",
+    animal.z.toLowerCase() + "."
+  ];
+
+  sentenceBuilder.animal = animal;
+  sentenceBuilder.correctWords =
+    correctWords;
+
+  sentenceBuilder.bank =
+    shuffle(
+      correctWords.map(
+        (word, index) => ({
+          word,
+          id: index
+        })
+      )
+    );
+
+  sentenceBuilder.chosen = [];
+  sentenceBuilder.answered = false;
+
+  G.innerHTML = `
+    <h2>12. Sentence Builder</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <div class="card">
+      Build the sentence:
+      “I see a ${animal.e}.”
+    </div>
+
+    <h3>Your Sentence</h3>
+
+    <div
+      id="sentenceAnswer"
+      class="chips answer"
+    ></div>
+
+    <h3>Word Bank</h3>
+
+    <div
+      id="sentenceBank"
+      class="chips bank"
+    ></div>
+
+    <button onclick="checkSentence()">
+      Check Sentence
+    </button>
+
+    <button onclick="resetSentence()">
+      Reset
+    </button>
+
+    <div
+      id="sentenceStatus"
+      class="status"
+    ></div>
+
+    <div class="score">
+      Sentence ${
+        sentenceBuilder.index + 1
+      }/10 |
+      Score: ${sentenceBuilder.score}
+    </div>
+
+    <button
+      id="sentenceNext"
+      disabled
+      onclick="nextSentence()"
+    >
+      Next
+    </button>
+  `;
+
+  renderSentence();
+}
+
+function renderSentence() {
+  $("sentenceAnswer").innerHTML =
+    sentenceBuilder.chosen.map(
+      (item, index) => `
+        <button
+          class="chip"
+          onclick="removeSentenceWord(${index})"
+        >
+          ${item.word}
+        </button>
+      `
+    ).join("");
+
+  $("sentenceBank").innerHTML =
+    sentenceBuilder.bank.map(
+      (item, index) => `
+        <button
+          class="chip"
+          onclick="chooseSentenceWord(${index})"
+        >
+          ${item.word}
+        </button>
+      `
+    ).join("");
+}
+
+function chooseSentenceWord(index) {
+  if (sentenceBuilder.answered) {
+    return;
+  }
+
+  sentenceBuilder.chosen.push(
+    sentenceBuilder.bank.splice(
+      index,
+      1
+    )[0]
+  );
+
+  renderSentence();
+}
+
+function removeSentenceWord(index) {
+  if (sentenceBuilder.answered) {
+    return;
+  }
+
+  sentenceBuilder.bank.push(
+    sentenceBuilder.chosen.splice(
+      index,
+      1
+    )[0]
+  );
+
+  renderSentence();
+}
+
+function resetSentence() {
+  if (sentenceBuilder.answered) {
+    return;
+  }
+
+  sentenceBuilder.bank =
+    shuffle([
+      ...sentenceBuilder.bank,
+      ...sentenceBuilder.chosen
+    ]);
+
+  sentenceBuilder.chosen = [];
+
+  renderSentence();
+}
+
+function checkSentence() {
+  if (sentenceBuilder.answered) {
+    return;
+  }
+
+  const answer =
+    sentenceBuilder.chosen
+      .map(item => item.word)
+      .join(" ");
+
+  const correctAnswer =
+    sentenceBuilder.correctWords
+      .join(" ");
+
+  sentenceBuilder.answered = true;
+
+  if (answer === correctAnswer) {
+    sentenceBuilder.score++;
+
+    playSound("correct");
+    speak(sentenceBuilder.animal.z);
+
+    feedback(
+      "sentenceStatus",
+      "Correct sentence!",
+      true
+    );
+  } else {
+    playSound("wrong");
+
+    feedback(
+      "sentenceStatus",
+      `Correct sentence: ${correctAnswer}`,
+      false
+    );
+  }
+
+  $("sentenceNext").disabled = false;
+}
+
+function nextSentence() {
+  sentenceBuilder.index++;
+
+  if (sentenceBuilder.index < 10) {
+    showSentence();
+  } else {
+    G.innerHTML = `
+      <h2>Sentence Builder Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${sentenceBuilder.score}/10
+      </div>
+      <button onclick="startSentence()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 13: FLASHCARDS */
+
+let flashcards = {};
+
+function startFlash() {
+  flashcards = {
+    deck: shuffle(V),
+    index: 0,
+    revealed: false
+  };
+
+  showFlashcard();
+}
+
+function showFlashcard() {
+  const animal =
+    flashcards.deck[
+      flashcards.index
+    ];
+
+  G.innerHTML = `
+    <h2>13. Flashcards</h2>
+
+    <div class="flash">
+      <div class="picture">
+        ${animal.p}
+      </div>
+
+      <div
+        style="
+          font-size:34px;
+          font-weight:bold;
+          color:#6a1b9a;
+        "
+      >
+        ${
+          flashcards.revealed
+            ? animal.z
+            : "Tap Reveal Word"
+        }
+      </div>
+
+      <div
+        style="
+          font-size:20px;
+          color:#2e7d32;
+        "
+      >
+        ${
+          flashcards.revealed
+            ? animal.e
+            : ""
+        }
+      </div>
+    </div>
+
+    <div class="score">
+      Card ${flashcards.index + 1}/10
+    </div>
+
+    <button onclick="previousFlashcard()">
+      Previous
+    </button>
+
+    <button onclick="revealFlashcard()">
+      Reveal Word
+    </button>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Word
+    </button>
+
+    <button onclick="nextFlashcard()">
+      Next
+    </button>
+
+    <button onclick="startFlash()">
+      Shuffle
+    </button>
+  `;
+}
+
+function revealFlashcard() {
+  flashcards.revealed = true;
+  showFlashcard();
+}
+
+function nextFlashcard() {
+  flashcards.index =
+    (flashcards.index + 1) % 10;
+
+  flashcards.revealed = false;
+
+  showFlashcard();
+}
+
+function previousFlashcard() {
+  flashcards.index =
+    (flashcards.index + 9) % 10;
+
+  flashcards.revealed = false;
+
+  showFlashcard();
+}
+
+/* GAME 14: ODD ONE OUT */
+
+let oddOneOut = {};
+
+function startOdd() {
+  oddOneOut = {
+    index: 0,
+    score: 0
+  };
+
+  showOddQuestion();
+}
+
+function showOddQuestion() {
+  const baseAnimal = pick(V);
+
+  const differentAnimal =
+    pick(
+      V.filter(
+        animal => animal !== baseAnimal
+      )
+    );
+
+  const oddPosition =
+    Math.floor(Math.random() * 4);
+
+  const cards =
+    Array.from(
+      { length: 4 },
+      (value, index) =>
+        index === oddPosition
+          ? {
+              word: baseAnimal.z,
+              picture: differentAnimal.p,
+              odd: true
+            }
+          : {
+              word: baseAnimal.z,
+              picture: baseAnimal.p,
+              odd: false
+            }
+    );
+
+  oddOneOut.cards = cards;
+  oddOneOut.answered = false;
+
+  G.innerHTML = `
+    <h2>14. Odd One Out</h2>
+
+    <p>
+      Three pictures match the word.
+      Tap the one that does not match.
+    </p>
+
+    <div id="oddGrid" class="odd"></div>
+
+    <div id="oddStatus" class="status"></div>
+
+    <div class="score">
+      Question ${oddOneOut.index + 1}/10 |
+      Score: ${oddOneOut.score}
+    </div>
+
+    <button
+      id="oddNext"
+      disabled
+      onclick="nextOddQuestion()"
+    >
+      Next
+    </button>
+  `;
+
+  $("oddGrid").innerHTML =
+    cards.map(
+      (card, index) => `
+        <div
+          class="odd-card"
+          onclick="answerOddQuestion(
+            ${index},
+            this
+          )"
+        >
+          <span>${card.picture}</span>
+          ${card.word}
+        </div>
+      `
+    ).join("");
+}
+
+function answerOddQuestion(
+  index,
+  element
+) {
+  if (oddOneOut.answered) {
+    return;
+  }
+
+  oddOneOut.answered = true;
+
+  if (oddOneOut.cards[index].odd) {
+    oddOneOut.score++;
+
+    element.style.background =
+      "#c8e6c9";
+
+    playSound("correct");
+
+    feedback(
+      "oddStatus",
+      "Correct! That picture does not match.",
+      true
+    );
+  } else {
+    element.style.background =
+      "#ffcdd2";
+
+    playSound("wrong");
+
+    feedback(
+      "oddStatus",
+      "That one matches. Look for the different picture.",
+      false
+    );
+  }
+
+  $("oddNext").disabled = false;
+}
+
+function nextOddQuestion() {
+  oddOneOut.index++;
+
+  if (oddOneOut.index < 10) {
+    showOddQuestion();
+  } else {
+    G.innerHTML = `
+      <h2>Odd One Out Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${oddOneOut.score}/10
+      </div>
+      <button onclick="startOdd()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 15: WORD BUILDER */
+
+let wordBuilder = {};
+
+function startBuilder() {
+  wordBuilder = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0
+  };
+
+  showBuilder();
+}
+
+function showBuilder() {
+  const animal =
+    wordBuilder.deck[
+      wordBuilder.index
+    ];
+
+  const letters =
+    shuffle(
+      animal.z.split("").map(
+        (letter, index) => ({
+          letter,
+          id: index
+        })
+      )
+    );
+
+  wordBuilder.animal = animal;
+  wordBuilder.bank = letters;
+  wordBuilder.chosen = [];
+  wordBuilder.answered = false;
+
+  G.innerHTML = `
+    <h2>15. Word Builder</h2>
+
+    <div class="picture">${animal.p}</div>
+
+    <button
+      class="orange"
+      onclick="speak('${animal.z}')"
+    >
+      🔊 Hear Word
+    </button>
+
+    <h3>Your Word</h3>
+
+    <div
+      id="builderAnswer"
+      class="chips answer"
+    ></div>
+
+    <h3>Letter Bank</h3>
+
+    <div
+      id="builderBank"
+      class="chips bank"
+    ></div>
+
+    <button onclick="checkBuilder()">
+      Check Word
+    </button>
+
+    <button onclick="resetBuilder()">
+      Reset
+    </button>
+
+    <div
+      id="builderStatus"
+      class="status"
+    ></div>
+
+    <div class="score">
+      Word ${wordBuilder.index + 1}/10 |
+      Score: ${wordBuilder.score}
+    </div>
+
+    <button
+      id="builderNext"
+      disabled
+      onclick="nextBuilder()"
+    >
+      Next
+    </button>
+  `;
+
+  renderBuilder();
+}
+
+function renderBuilder() {
+  $("builderAnswer").innerHTML =
+    wordBuilder.chosen.map(
+      (item, index) => `
+        <button
+          class="letters"
+          onclick="removeBuilderLetter(
+            ${index}
+          )"
+        >
+          ${item.letter}
+        </button>
+      `
+    ).join("");
+
+  $("builderBank").innerHTML =
+    wordBuilder.bank.map(
+      (item, index) => `
+        <button
+          class="letters"
+          onclick="chooseBuilderLetter(
+            ${index}
+          )"
+        >
+          ${item.letter}
+        </button>
+      `
+    ).join("");
+}
+
+function chooseBuilderLetter(index) {
+  if (wordBuilder.answered) {
+    return;
+  }
+
+  wordBuilder.chosen.push(
+    wordBuilder.bank.splice(
+      index,
+      1
+    )[0]
+  );
+
+  renderBuilder();
+}
+
+function removeBuilderLetter(index) {
+  if (wordBuilder.answered) {
+    return;
+  }
+
+  wordBuilder.bank.push(
+    wordBuilder.chosen.splice(
+      index,
+      1
+    )[0]
+  );
+
+  renderBuilder();
+}
+
+function resetBuilder() {
+  if (wordBuilder.answered) {
+    return;
+  }
+
+  wordBuilder.bank =
+    shuffle([
+      ...wordBuilder.bank,
+      ...wordBuilder.chosen
+    ]);
+
+  wordBuilder.chosen = [];
+
+  renderBuilder();
+}
+
+function checkBuilder() {
+  if (wordBuilder.answered) {
+    return;
+  }
+
+  const answer =
+    wordBuilder.chosen
+      .map(item => item.letter)
+      .join("");
+
+  wordBuilder.answered = true;
+
+  if (answer === wordBuilder.animal.z) {
+    wordBuilder.score++;
+
+    playSound("correct");
+    speak(wordBuilder.animal.z);
+
+    feedback(
+      "builderStatus",
+      "Correct!",
+      true
+    );
+  } else {
+    playSound("wrong");
+
+    feedback(
+      "builderStatus",
+      `Correct word: ${
+        wordBuilder.animal.z
+      }`,
+      false
+    );
+  }
+
+  $("builderNext").disabled = false;
+}
+
+function nextBuilder() {
+  wordBuilder.index++;
+
+  if (wordBuilder.index < 10) {
+    showBuilder();
+  } else {
+    G.innerHTML = `
+      <h2>Word Builder Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${wordBuilder.score}/10
+      </div>
+      <button onclick="startBuilder()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 16: WHO AM I? */
+
+const clues = {
+  INKOMO:
+    "I am large, give milk, and say moo.",
+
+  INKUKHU:
+    "I have feathers, lay eggs, and cluck.",
+
+  INJA:
+    "I guard the farm, wag my tail, and bark.",
+
+  IKATI:
+    "I have whiskers, chase mice, and meow.",
+
+  UNOGWAJA:
+    "I have long ears and I hop.",
+
+  IHHASHI:
+    "People ride me and I gallop.",
+
+  INGULUBE:
+    "I have a curly tail and enjoy mud.",
+
+  IMBUZI:
+    "I have horns and can climb well.",
+
+  IMVU:
+    "I have wool on my body.",
+
+  IMBONGOLO:
+    "I have long ears and carry heavy loads."
+};
+
+let whoAmI = {};
+
+function startWho() {
+  whoAmI = {
+    deck: shuffle(V),
+    index: 0,
+    score: 0,
+    answered: false
+  };
+
+  showWhoQuestion();
+}
+
+function showWhoQuestion() {
+  const animal =
+    whoAmI.deck[whoAmI.index];
+
+  whoAmI.animal = animal;
+  whoAmI.answered = false;
+
+  G.innerHTML = `
+    <h2>16. Who Am I?</h2>
+
+    <div class="card">
+      ${clues[animal.z]} Who am I?
+    </div>
+
+    <div
+      id="whoOptions"
+      class="options"
+    ></div>
+
+    <div
+      id="whoStatus"
+      class="status"
+    ></div>
+
+    <div class="score">
+      Question ${whoAmI.index + 1}/10 |
+      Score: ${whoAmI.score}
+    </div>
+
+    <button
+      id="whoNext"
+      disabled
+      onclick="nextWhoQuestion()"
+    >
+      Next
+    </button>
+  `;
+
+  const incorrect =
+    shuffle(
+      V.filter(item => item !== animal)
+    ).slice(0, 3);
+
+  makeButtons(
+    shuffle([animal, ...incorrect]),
+    "whoOptions",
+    answerWhoQuestion,
+    item => item.z
+  );
+}
+
+function answerWhoQuestion(
+  selectedAnimal,
+  selectedButton
+) {
+  if (whoAmI.answered) {
+    return;
+  }
+
+  whoAmI.answered = true;
+
+  disableButtons("whoOptions");
+
+  document
+    .querySelectorAll(
+      "#whoOptions button"
+    )
+    .forEach(button => {
+      if (
+        button.textContent ===
+        whoAmI.animal.z
+      ) {
+        button.classList.add(
+          "correct"
+        );
+      }
+    });
+
+  if (
+    selectedAnimal === whoAmI.animal
+  ) {
+    whoAmI.score++;
+
+    playSound("correct");
+    speak(selectedAnimal.z);
+
+    feedback(
+      "whoStatus",
+      `Correct! ${
+        selectedAnimal.p
+      } ${selectedAnimal.z}`,
+      true
+    );
+  } else {
+    selectedButton.classList.add(
+      "wrong"
+    );
+
+    playSound("wrong");
+
+    feedback(
+      "whoStatus",
+      `Correct answer: ${
+        whoAmI.animal.z
+      }`,
+      false
+    );
+  }
+
+  $("whoNext").disabled = false;
+}
+
+function nextWhoQuestion() {
+  whoAmI.index++;
+
+  if (whoAmI.index < 10) {
+    showWhoQuestion();
+  } else {
+    G.innerHTML = `
+      <h2>Who Am I Complete</h2>
+      <div class="picture">🏆</div>
+      <div class="card">
+        Final score:
+        ${whoAmI.score}/10
+      </div>
+      <button onclick="startWho()">
+        Play Again
+      </button>
+    `;
+  }
+}
+
+/* GAME 17: SPEED CHALLENGE */
+
+let speedChallenge = {};
+
+function startSpeedScreen() {
+  G.innerHTML = `
+    <h2>17. Speed Challenge</h2>
+
+    <p>
+      Answer as many questions as
+      possible in 30 seconds.
+    </p>
+
+    <div class="speed-info">
+      <span id="speedTime">
+        Time: 30
+      </span>
+
+      <span id="speedScore">
+        Score: 0
+      </span>
+    </div>
+
+    <div id="speedPicture" class="picture">
+      🐄
+    </div>
+
+    <div id="speedPrompt" class="card">
+      Press Start to play.
+    </div>
+
+    <div
+      id="speedOptions"
+      class="options"
+    ></div>
+
+    <div
+      id="speedStatus"
+      class="status"
+    ></div>
+
+    <button
+      id="speedStart"
+      onclick="runSpeedChallenge()"
+    >
+      Start Challenge
+    </button>
+  `;
+}
+
+function runSpeedChallenge() {
+  speedChallenge = {
+    time: 30,
+    score: 0,
+    running: true,
+    answered: false
+  };
+
+  $("speedStart").disabled = true;
+
+  showSpeedQuestion();
+
+  speedTimer =
+    setInterval(() => {
+      speedChallenge.time--;
+
+      $("speedTime").textContent =
+        `Time: ${speedChallenge.time}`;
+
+      if (speedChallenge.time <= 0) {
+        endSpeedChallenge();
+      }
+    }, 1000);
+}
+
+function showSpeedQuestion() {
+  if (!speedChallenge.running) {
+    return;
+  }
+
+  const animal = pick(V);
+
+  speedChallenge.animal = animal;
+  speedChallenge.answered = false;
+
+  $("speedPicture").textContent =
+    animal.p;
+
+  $("speedPrompt").textContent =
+    "Choose the correct isiZulu word.";
+
+  $("speedStatus").textContent = "";
+
+  const incorrect =
+    shuffle(
+      V.filter(item => item !== animal)
+    ).slice(0, 3);
+
+  makeButtons(
+    shuffle([animal, ...incorrect]),
+    "speedOptions",
+    answerSpeedQuestion,
+    item => item.z
+  );
+}
+
+function answerSpeedQuestion(
+  selectedAnimal,
+  selectedButton
+) {
+  if (
+    !speedChallenge.running ||
+    speedChallenge.answered
+  ) {
+    return;
+  }
+
+  speedChallenge.answered = true;
+
+  disableButtons("speedOptions");
+
+  if (
+    selectedAnimal ===
+    speedChallenge.animal
+  ) {
+    speedChallenge.score++;
+
+    selectedButton.classList.add(
+      "correct"
+    );
+
+    playSound("correct");
+
+    feedback(
+      "speedStatus",
+      "Correct!",
+      true
+    );
+  } else {
+    selectedButton.classList.add(
+      "wrong"
+    );
+
+    playSound("wrong");
+
+    feedback(
+      "speedStatus",
+      `Answer: ${
+        speedChallenge.animal.z
+      }`,
+      false
+    );
+  }
+
+  $("speedScore").textContent =
+    `Score: ${speedChallenge.score}`;
+
+  setTimeout(
+    showSpeedQuestion,
+    350
+  );
+}
+
+function endSpeedChallenge() {
+  clearInterval(speedTimer);
+
+  speedChallenge.running = false;
+
+  $("speedTime").textContent =
+    "Time: 0";
+
+  $("speedPicture").textContent =
+    "🏆";
+
+  $("speedPrompt").textContent =
+    "Time is up!";
+
+  $("speedOptions").innerHTML = "";
+
+  $("speedStatus").textContent =
+    `Final score: ${
+      speedChallenge.score
+    }`;
+
+  $("speedStart").disabled = false;
+
+  playSound("correct");
+}
+
+openGame("word");
+</script>
+
+</body>
+</html>
